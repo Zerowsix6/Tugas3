@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+private static final double BIAYA_LAYANAN_RATE = 0.05; // 5%
 public class Main{
 
     // (1) Gunakan konstanta final agar data tidak dapat diubah sembarangan
@@ -53,8 +53,15 @@ public class Main{
 
     // (6) Buat metode untuk menghitung total harga
     private static int hitungTotal(int pilihan, int jumlah) {
-        return HARGA[pilihan - 1] * jumlah;
-    }
+    int hargaSatuan = HARGA[pilihan - 1];
+    int subTotal = hargaSatuan * jumlah;
+
+    // Hitung Biaya Layanan
+    double biayaLayanan = subTotal * BIAYA_LAYANAN_RATE;
+
+    // Total Akhir = SubTotal + Biaya Layanan (dibulatkan)
+    return subTotal + (int) biayaLayanan;
+}
 
     // (7) Pisahkan tampilan output ringkasan agar lebih rapi
     private static void tampilkanRingkasan(int pilihan, int jumlah, int total) {
